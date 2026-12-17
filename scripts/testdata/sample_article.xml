@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<body>
+
+  <h id="#activity-name">光耦防误触电阻计算实例</h>
+  <p id="#js_name">作者: 硬享随笔记</p>
+  <p id="#publish_time">发布时间: 2026年7月28日 08:28</p>
+	 
+  <p id="#js_ip_wording">发布地点: 上海</p>
+
+  <p id="#js_content &gt; p:nth-child(2)">我们在电路中常用到光耦隔离，与很多群友沟通后，发现其实很多并没有理解光耦如何使用。今天来看看光耦的问题。</p>
+
+  <h id="#js_content &gt; p:nth-child(4)">01  输入端：LED限流电阻R1</h>
+
+  <image id="#js_content &gt; section:nth-child(5)" src="https://mmbiz.qpic.cn/mmbiz_png/7ZHLFbXQRo0GaTicBoUf8Ox7jQ1LvHoCwIlCgJ4sx4KpaykEiaAAAibdYdhFZVpf89pOUIibJDQZAp7y8sWqgEANb3ShO3QTRy5C2Pib6mmfj094/640?wx_fmt=png&amp;from=appmsg&amp;watermark=1#imgIndex=0" alt="VCC 5V&#10;R1&#10;R2&#10;KEY&#10;VCC3.3V&#10;U1&#10;1&#10;2&#10;4&#10;3&#10;GND公众号·硬享随笔记&#10;&#10;"></image>
+
+  <p id="#js_content &gt; center:nth-child(6)">图一 常见的一个光耦电路拓扑</p>
+
+  <p id="#js_content &gt; h3:nth-child(7)">1.1 公式</p>
+
+  <image id="#js_content &gt; section:nth-child(8)" src="" alt="$$ R_1 = \frac{V_{CC} - V_F}{I_F} $$&#10;公众号·硬享随笔记&#10;"></image>
+
+  <p id="#js_content &gt; p:nth-child(10)">光耦LED串联一个限流电阻到5V。当LED正向电流IF流过时，LED两端压降为VF = 1.2V，剩余电压由R1承担：</p>
+
+  <p id="#js_content &gt; ul:nth-child(11) &gt; li:nth-child(1) &gt; p">R1两端电压：5V−1.2V = 3.8V</p>
+
+  <p id="#js_content &gt; ul:nth-child(11) &gt; li:nth-child(2) &gt; p">目标IF：过小则晶体管侧CTR不足，过大会加速LED老化；</p>
+
+  <p id="#js_content &gt; ul:nth-child(11) &gt; li:nth-child(3) &gt; p:nth-child(1)">推荐值：IF = 2mA。CTRmin= 0.8时，IC = 2mA×0.8 = 1.6mA，对应输出侧R3有1.6mA的灌电流能力，远超3.3V GPIO检测所需（一般是nA级别）</p>
+
+  <image id="#js_content &gt; section:nth-child(12)" src="" alt="&lt;table&gt;&lt;tr&gt;&lt;td&gt;$I_{\text{F}}$&lt;/td&gt;&lt;td&gt;R1计算值&lt;/td&gt;&lt;td&gt;取标称R1&lt;/td&gt;&lt;td&gt;$I_{\text{C}}$ (CTR$_{min}$=0.8)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1mA&lt;/td&gt;&lt;td&gt;3.8kΩ&lt;/td&gt;&lt;td&gt;3.9kΩ&lt;/td&gt;&lt;td&gt;0.8mA (勉强可用)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2mA&lt;/td&gt;&lt;td&gt;1.9kΩ&lt;/td&gt;&lt;td&gt;2kΩ&lt;/td&gt;&lt;td&gt;1.6mA (推荐)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5mA&lt;/td&gt;&lt;td&gt;760Ω&lt;/td&gt;&lt;td&gt;750Ω&lt;/td&gt;&lt;td&gt;4mA (余量过大)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#10;"></image>
+
+  <p id="#js_content &gt; h3:nth-child(13)">图二</p>
+
+  <h id="#js_content &gt; p:nth-child(4)">02 输入端：防误触电阻R2（并联在LED两端）</h>
+
+  <p id="#js_content &gt; h3:nth-child(27)">2.1 作用</p>
+
+  <p id="#js_content &gt; p:nth-child(28)">在GPIO未驱动或高阻态时，前级漏电流可能使光耦LED微导通，导致输出误翻转。R2提供一个低阻抗泄放路径，确保漏电流不触发LED。</p>
+
+  <image id="#js_content &gt; p:nth-child(29)" src="" alt="$$ I_{leak} \times R_2 &lt; 0.7V $$&#10;"></image>
+
+  <p id="#js_content &gt; p:nth-child(30)">同时R2不能分流太多IF（通常分流比控制在15%以内）：</p>
+
+  <image id="#js_content &gt; section:nth-child(31)" src="" alt="$$ I_{R2} = \frac{V_F}{R_2} = \frac{1.2V}{R_2} $$&#10;"></image>
+
+</body>
